@@ -68,6 +68,8 @@ As well as being a source of knowledge this project aims to be a learning experi
 ![GitHub last commit (master)](https://img.shields.io/github/last-commit/penaz91/2DGD_F0TH/master?label=Last%20Commit%20%28master%29&logo=git&style=for-the-badge)
 ![GitHub last commit (develop)](https://img.shields.io/github/last-commit/penaz91/2DGD_F0TH/develop?label=Last%20Commit%20%28develop%29&logo=git&style=for-the-badge)
 
+**Listings Status:**
+
 ![Listings Status](./assets/listings_status.svg)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
