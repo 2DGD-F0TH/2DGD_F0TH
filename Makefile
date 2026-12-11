@@ -6,7 +6,7 @@ endif
 PANDOC=pandoc
 PANDOC_STANDALONE=pandoc -s
 CHAPTERS_CMD=`find chapters -iname "*.md" | sort -V` metadata.yaml
-PANDOC_DEFAULT_ARGS=--lua-filter ./filters/filter_helper.lua --listings -N
+PANDOC_DEFAULT_ARGS=--lua-filter ./filters/filter_helper.lua --syntax-highlighting=idiomatic -N
 PDF_TEMPLATE=--pdf-engine=$(LATEX_ENGINE) --template template/template.tex
 EPUB_TEMPLATE=--css template/epub.css --highlight-style pygments --template template/template.xhtml
 VERSION=-M version=`git describe --tags`
