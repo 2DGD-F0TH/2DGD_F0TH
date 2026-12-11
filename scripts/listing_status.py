@@ -2,12 +2,58 @@
 """
 A small script to show the status of listings translations
 """
-import shutil
+
 import argparse
+import shutil
 from enum import IntEnum
+from html import escape
+from os import listdir, sep, walk
+from os.path import dirname
 from os.path import join as pjoin
-from os.path import dirname, normpath, relpath, splitext
-from os import walk, listdir, sep
+from os.path import normpath, relpath, splitext
+
+# --- SVG appearance knobs ---
+SVG_FILL = "#6d4aff"  # completed listings
+SVG_TRACK = "#3a3545"  # background track
+SVG_TEXT = "#ffffff"  # labels
+SVG_LABEL_W, SVG_BAR_W, SVG_NUM_W = 140, 420, 70
+SVG_ROW_H, SVG_PAD = 24, 14
+
+
+def render_svg(files, reference, path):
+    """Renders the listings-completion bars as a static SVG."""
+    rows = sorted(files.items(), key=lambda kv: -len(kv[1]))
+    width = SVG_LABEL_W + SVG_BAR_W + SVG_NUM_W + SVG_PAD * 2
+    height = SVG_PAD * 2 + SVG_ROW_H * len(rows)
+    parts = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" '
+        f'height="{height}" viewBox="0 0 {width} {height}">',
+        f'<rect width="100%" height="100%" fill="{SVG_TRACK}"/>',
+    ]
+    for i, (langvar, file_set) in enumerate(rows):
+        y = SVG_PAD + i * SVG_ROW_H + 15  # baseline nudge for text
+        ratio = min(len(file_set) / reference, 1.0)
+        bar_w = int(ratio * SVG_BAR_W)
+        parts += [
+            f'<text x="{SVG_LABEL_W - 10}" y="{y}" text-anchor="end" '
+            f'font-family="monospace" font-size="13" fill="{SVG_TEXT}">'
+            f"{escape(langvar)}</text>",
+            # track
+            f'<rect x="{SVG_LABEL_W}" y="{y - 12}" width="{SVG_BAR_W}" '
+            f'height="16" rx="4" fill="#1c1926"/>',
+            # filled portion
+            f'<rect x="{SVG_LABEL_W}" y="{y - 12}" width="{bar_w}" '
+            f'height="16" rx="4" fill="{SVG_FILL}"/>',
+            # "143/148" annotation
+            f'<text x="{SVG_LABEL_W + SVG_BAR_W + 10}" y="{y}" '
+            f'font-family="monospace" font-size="13" fill="{SVG_TEXT}">'
+            f"{len(file_set)}/{reference}</text>",
+        ]
+    parts.append("</svg>")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(parts))
+
 
 ROOT_DIR = dirname(dirname(__file__))
 DIRECTORY = pjoin(ROOT_DIR, "dynamic_listings")
@@ -18,7 +64,7 @@ SYMBOLS = {
     "heavy_border": "━",
     "light_border": "─",
     "tee": "├",
-    "vdots": "⁞"
+    "vdots": "⁞",
 }
 
 
@@ -32,6 +78,7 @@ class LVAPath:
     Language and Variant-agnostic path: a class that is hashable
     by its path, without considering its language and language variant
     """
+
     internal_path = None
     path_components: list[str] = []
 
@@ -43,7 +90,10 @@ class LVAPath:
         normalized_path = relpath(normpath(path), DIRECTORY)
         split_path = normalized_path.split(sep)
         self.path_components = split_path[2:]
-        self.internal_path = pjoin(*self.path_components, splitext(filename)[0])
+        self.internal_path = pjoin(
+            *self.path_components,
+            splitext(filename)[0],
+        )
 
     def __eq__(self, o):
         """
@@ -76,8 +126,8 @@ def print_bar(language, max_lang_length, length, reference_max, terminal_size):
     int_part = int(ratio * bar_size)
     # Add 3 to max_lang_length to account for the square brackets [] + padding
     print(
-        "[{}]".format(language).rjust(max_lang_length + 3, " "),
-        "{}".format(SYMBOLS["block"] * int_part,)
+        f"[{language}]".rjust(max_lang_length + 3, " "),
+        SYMBOLS["block"] * int_part,
     )
 
 
@@ -116,7 +166,7 @@ def print_bars(files, reference, term_size):
             max_lang_length,
             len(file_set),
             reference,
-            term_size
+            term_size,
         )
 
 
@@ -127,7 +177,7 @@ def print_file_list(files, pseudocode_files, term_size):
     for yield_type, var in get_missing_files(files, pseudocode_files):
         if yield_type == YIELD_TYPE.LANGVAR:
             print(term_size.columns * SYMBOLS["heavy_border"])
-            print("Missing Listings: {}".format(var))
+            print(f"Missing Listings: {var}")
             print(term_size.columns * SYMBOLS["light_border"])
         elif yield_type == YIELD_TYPE.FILE:
             print(var)
@@ -153,8 +203,15 @@ def main() -> None:
     """
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "-q", "--quiet", help="Just output the number of missing listings",
-        action="store_true"
+        "-q",
+        "--quiet",
+        help="Just output the number of missing listings",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--svg",
+        metavar="PATH",
+        help="Render the status bars to an SVG file and exit",
     )
     args = parser.parse_args()
     files: dict = get_file_list()
@@ -175,6 +232,8 @@ def main() -> None:
         print_bars(files, reference, term_size)
         print_file_list(files, pseudocode_files, term_size)
     # ----
+    if args.svg:
+        render_svg(files, len(files["pseudocode"]), args.svg)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,9 @@
+repos:
+  - repo: local
+    hooks:
+      - id: listings-status-svg
+        name: Regenerate listings status SVG
+        entry: python scripts/listing_status.py --svg ./assets/listings_status.svg
+        language: python           # stdlib only, no additional_dependencies
+        pass_filenames: false      # the script walks the tree itself
+        files: ^dynamic_listings/  # only fire when listings actually change
