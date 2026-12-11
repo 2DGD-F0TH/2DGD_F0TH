@@ -264,3 +264,22 @@ A possible implementation of a corner-correction algorithm, specifically for avo
 
 ```{src='developing_mechanics/corner_correction' caption='Possible implementation of a simple corner correction'}
 ```
+
+### Analogue controls
+
+Differently from buttons, analogue controls can add another dimension to handling your character: instead of having a simple on/off state, you have a measure of how much the control is pushed towards a certain direction.
+
+:::: trivia ::::
+Did you know that Sony's DualShock 2 (the PS2 controller) featured pressure sensitive buttons? Those are a form of analogue controls: they don't only see you pressing a button, but also know how hard you pressed it.
+::::::::::::::::
+
+Different engines and libraries interpret inputs differently, for instance PyGame's Joystick controls emit a float that goes from -1 to +1, with 0 being the center (resting position), while such thing is different for SFML, where the range is -100 to +100, again with 0 being the resting position.
+
+Many smaller games tend to get analogue controls wrong, by going "anything that is not zero is full-speed movement". What characterizes analogue controls is the ability to handle 360 degrees of motion, as well as the magnitude of the movement, so the speed should be proportional to how far the "analogue stick" is pushed.
+
+The easiest thing is using a float between -1 and +1 as a way to detect both the direction and magnitude of movement, and then just use it as a multiplier in your movement calculations.
+
+```{src='developing_mechanics/analogue_controls' caption='Possible implementation of a simple analogue movement'}
+```
+
+More advanced options can include the management of "dead zones": how much you need to move the analogue control from its resting position before you start seeing movement on the screen. That can help with controls that feel too sensitive.
