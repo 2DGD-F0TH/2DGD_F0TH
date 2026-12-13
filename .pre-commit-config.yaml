@@ -11,5 +11,5 @@ repos:
         name: Update Placeholders in README
         entry: bash scripts/update_readme.sh
         pass_filenames: false
-        language: unsupported_script
+        language: system
         files: ^chapters/
