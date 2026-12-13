@@ -19,8 +19,8 @@
 <text x="570" y="101" font-family="monospace" font-size="13" fill="#ffffff">137/137</text>
 <text x="130" y="125" text-anchor="end" font-family="monospace" font-size="13" fill="#ffffff">lua</text>
 <rect x="140" y="113" width="420" height="16" rx="4" fill="#1c1926"/>
-<rect x="140" y="113" width="416" height="16" rx="4" fill="#6d4aff"/>
-<text x="570" y="125" font-family="monospace" font-size="13" fill="#ffffff">136/137</text>
+<rect x="140" y="113" width="420" height="16" rx="4" fill="#6d4aff"/>
+<text x="570" y="125" font-family="monospace" font-size="13" fill="#ffffff">137/137</text>
 <text x="130" y="149" text-anchor="end" font-family="monospace" font-size="13" fill="#ffffff">rust</text>
 <rect x="140" y="137" width="420" height="16" rx="4" fill="#1c1926"/>
 <rect x="140" y="137" width="416" height="16" rx="4" fill="#6d4aff"/>
