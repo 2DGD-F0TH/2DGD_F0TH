@@ -9,7 +9,7 @@ repos:
         files: ^dynamic_listings/  # only fire when listings actually change
       - id: readme-placeholders
         name: Update Placeholders in README
-        entry: sh scripts/update_readme.sh
+        entry: bash scripts/update_readme.sh
         pass_filenames: false
         language: unsupported_script
         files: ^chapters/
