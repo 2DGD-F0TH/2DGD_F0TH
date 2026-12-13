@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="658" height="172" viewBox="0 0 658 172">
 <rect width="100%" height="100%" fill="#3a3545"/>
-<text x="130" y="29" text-anchor="end" font-family="monospace" font-size="13" fill="#ffffff">pseudocode</text>
+<text x="130" y="29" text-anchor="end" font-family="monospace" font-size="13" fill="#ffffff">python</text>
 <rect x="140" y="17" width="420" height="16" rx="4" fill="#1c1926"/>
 <rect x="140" y="17" width="420" height="16" rx="4" fill="#6d4aff"/>
 <text x="570" y="29" font-family="monospace" font-size="13" fill="#ffffff">137/137</text>
-<text x="130" y="53" text-anchor="end" font-family="monospace" font-size="13" fill="#ffffff">javascript</text>
+<text x="130" y="53" text-anchor="end" font-family="monospace" font-size="13" fill="#ffffff">pseudocode</text>
 <rect x="140" y="41" width="420" height="16" rx="4" fill="#1c1926"/>
-<rect x="140" y="41" width="416" height="16" rx="4" fill="#6d4aff"/>
-<text x="570" y="53" font-family="monospace" font-size="13" fill="#ffffff">136/137</text>
-<text x="130" y="77" text-anchor="end" font-family="monospace" font-size="13" fill="#ffffff">C++</text>
+<rect x="140" y="41" width="420" height="16" rx="4" fill="#6d4aff"/>
+<text x="570" y="53" font-family="monospace" font-size="13" fill="#ffffff">137/137</text>
+<text x="130" y="77" text-anchor="end" font-family="monospace" font-size="13" fill="#ffffff">javascript</text>
 <rect x="140" y="65" width="420" height="16" rx="4" fill="#1c1926"/>
 <rect x="140" y="65" width="416" height="16" rx="4" fill="#6d4aff"/>
 <text x="570" y="77" font-family="monospace" font-size="13" fill="#ffffff">136/137</text>
-<text x="130" y="101" text-anchor="end" font-family="monospace" font-size="13" fill="#ffffff">python</text>
+<text x="130" y="101" text-anchor="end" font-family="monospace" font-size="13" fill="#ffffff">C++</text>
 <rect x="140" y="89" width="420" height="16" rx="4" fill="#1c1926"/>
 <rect x="140" y="89" width="416" height="16" rx="4" fill="#6d4aff"/>
 <text x="570" y="101" font-family="monospace" font-size="13" fill="#ffffff">136/137</text>
