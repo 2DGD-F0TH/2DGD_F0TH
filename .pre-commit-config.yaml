@@ -13,3 +13,9 @@ repos:
         pass_filenames: false
         language: system
         files: ^chapters/
+      - id: update-citation
+        name: Update CITATION.cff version and year
+        entry: python scripts/update_citation.py
+        language: python
+        pass_filenames: false
+        always_run: true
