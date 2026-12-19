@@ -1,0 +1,42 @@
+# This CITATION.cff file was generated with cffinit.
+# Visit https://bit.ly/cffinit to generate yours today!
+
+cff-version: 1.2.0
+title: '2D Game Development: From Zero to Hero'
+message: >-
+  If you use, share or build upon this book, please cite it
+  using the metadata from 'preferred-citation'.
+type: software
+authors:
+  - family-names: Penazzo
+    given-names: Daniele
+  - name: '2D Game Development: From Zero to Hero community'
+    website: 'https://github.com/2DGD-F0TH'
+repository-code: 'https://github.com/2DGD-F0TH/2DGD_F0TH'
+url: 'https://therealpenaz91.itch.io/2dgd-f0th'
+repository: 'https://gitlab.com/Penaz/2dgd_f0th'
+abstract: >-
+  "2D Game Development: From Zero to Hero" - a
+  community-written, platform-agnostic compendium of
+  knowledge on game design and development.
+keywords:
+  - game development
+  - 2d games
+  - game design
+  - game programming
+  - open book
+license: CC-BY-NC-SA-4.0
+version: '0.8'
+date-released: '2026-09-05'
+preferred-citation:
+  type: book
+  title: '2D Game Development: From Zero to Hero'
+  authors:
+    - family-names: Penazzo
+      given-names: Daniele
+    - name: '2D Game Development: From Zero to Hero community'
+  publisher:
+    name: Daniele Penazzo
+  year: 2026
+  url: 'https://therealpenaz91.itch.io/2dgd-f0th'
+  license: CC-BY-NC-SA-4.0
