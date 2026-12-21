@@ -41,7 +41,7 @@ An example of a O(log(n)) algorithm is the so-called "binary search" on a ordere
 ```{src='computer_science/binary_search' caption='Example of an O(log(n)) algorithm (Binary Search)'}
 ```
 
-The best case is the time when you get the element to find to be the "middle element" of the list, in that case the algorithm will execute in linear time: $\Theta(1)$ - You need **at least one lookup** ($\Omega(1)$) and **at most one lookup** ($O(1)$).
+The best case is the time when you get the element to find to be the "middle element" of the list, in that case the algorithm will execute in constant time: $\Theta(1)$ - You need **at least one lookup** ($\Omega(1)$) and **at most one lookup** ($O(1)$).
 
 In the worst case, the element is not present in the list, so you have to split the list and find the middle element until you realize that you don't have any more elements to iterate - this translates into a **tight bound** of $\Theta(log_{2}n)$
 
