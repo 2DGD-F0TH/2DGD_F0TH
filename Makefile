@@ -9,7 +9,7 @@ CHAPTERS_CMD?=`find chapters -iname "*.md" | sort -V` metadata.yaml
 PANDOC_DEFAULT_ARGS=--lua-filter ./filters/filter_helper.lua --syntax-highlighting=idiomatic -N
 PDF_TEMPLATE=--pdf-engine=$(LATEX_ENGINE) --template template/template.tex
 EPUB_TEMPLATE=--css template/epub.css --highlight-style pygments --template template/template.xhtml
-VERSION=-M version=`git describe --tags`
+VERSION=-M version=`git describe --tags --always`
 GLADTEX_PKG=gladtex -d "gladtex_imgs" --png -P -p "\usepackage{cancel}\usepackage{gensymb}" -
 RUST_SCRIPT=rust-script
 # Phony targets
@@ -81,5 +81,6 @@ tests_rust: $(addsuffix -test, $(wildcard dynamic_listings/rust/default/*/*.rs))
 	@rm $@
 
 clean:
-	rm -f *.aux *.toc *.lol *.lot *.log *.out *.latex outsourced_descriptions.html gladtex_imgs/* output/*
+	rm -f *.aux *.toc *.lol *.lot *.log *.out *.latex outsourced_descriptions.html gladtex_imgs/*
+	rm -rf output/*
 	echo "Cleanup finished"
